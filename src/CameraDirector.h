@@ -46,6 +46,11 @@ public:
     void setFollowHeading(float degrees) { m_followHeading = degrees; }
 
     void setEnabled(bool value) { m_enabled = value; }
+
+    // Put the camera exactly on the current shot, with no easing. Used when
+    // the player hands the view back to the director: easing from wherever
+    // they flew to would swing the camera through walls for seconds.
+    void snap(Camera& camera, TrialState state) const;
     bool enabled() const { return m_enabled; }
 
 private:

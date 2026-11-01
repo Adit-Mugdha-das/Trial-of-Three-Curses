@@ -48,6 +48,11 @@ public:
 
     void setYaw(float yaw) { m_yaw = yaw; }
     void setFarPlane(float farPlane) { m_farPlane = farPlane; }
+
+    // Scrolling in free-fly zooms by narrowing the field of view; this puts
+    // it back, so returning to the cinematic view really returns to it.
+    static constexpr float kDefaultFov = 45.0f;
+    void resetFov() { m_fov = kDefaultFov; }
     void setPitch(float pitch);
     float yaw() const { return m_yaw; }
     float pitch() const { return m_pitch; }

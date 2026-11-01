@@ -191,6 +191,15 @@ CameraDirector::Shot CameraDirector::shotFor(TrialState state) const
     return { { 0.0f, 2.8f, 0.0f }, 20.0f, 60.0f, 16.0f };
 }
 
+void CameraDirector::snap(Camera& camera, TrialState state) const
+{
+    const Shot shot = shotFor(state);
+    camera.setTarget(shot.target);
+    camera.setDistance(shot.distance);
+    camera.setYaw(shot.yaw);
+    camera.setPitch(shot.pitch);
+}
+
 void CameraDirector::update(Camera& camera, TrialState state,
                             float deltaTime, float time)
 {

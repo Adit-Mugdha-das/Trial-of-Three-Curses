@@ -61,6 +61,15 @@ namespace
 
     // TRIAL_GOURAUD_SHOTS: the same view lit per pixel, then per vertex.
     bool  gGouraudShotsDone = false;
+
+    // TRIAL_VIEW_TEST: TAB through every view (zooming and flying in free
+    // camera) and back to cinematic, to check the original view returns.
+    bool  gViewTestDone = false;
+
+    // TRIAL_OBJECT_SHOTS: a close-up of each key object for the report.
+    // 0 = none; 1 traveller, 2 scale, 3 Medusa, 4 gate; 5 lamp; 6 sun boat.
+    int   gObjShot = 0;
+    bool  gObjChamberDone = false;
 #endif
 
     const char* viewModeName(ViewMode mode)
@@ -759,14 +768,42 @@ int main()
         }
 
         if (pressed(window, GLFW_KEY_F5, reloadHeld))  { shader.reload(); }
+
+        // Switching how the scene is watched. One place for TAB and C, so
+        // they cannot disagree.
+        auto enterView = [&](ViewMode mode)
+        {
+            gViewMode = mode;
+            if (mode == ViewMode::Cinematic)
+            {
+                // Straight back onto the director's shot, at the normal zoom.
+                gCamera.setMode(CameraMode::Orbit);
+                gCamera.resetFov();
+                gDirector.setEnabled(true);
+                gDirector.snap(gCamera, trial.state());
+            }
+            else
+            {
+                // Both other modes drive position and orientation directly,
+                // which is what FreeFly already is underneath.
+                gCamera.setMode(CameraMode::FreeFly);
+                gDirector.setEnabled(false);
+                if (mode == ViewMode::FirstPerson)
+                {
+                    // Look where he is facing, level - not along whatever tilt
+                    // the cinematic camera had. His heading points along
+                    // (sin h, 0, cos h); the camera's yaw along (cos y, 0, sin y).
+                    gCamera.resetFov();
+                    gCamera.setYaw(90.0f - player.heading());
+                    gCamera.setPitch(-5.0f);
+                }
+            }
+            std::cout << "[View] " << viewModeName(gViewMode) << std::endl;
+        };
+
         if (pressed(window, GLFW_KEY_C, modeHeld))
         {
-            gViewMode = (gViewMode == ViewMode::FreeCamera) ? ViewMode::Cinematic
-                                                            : ViewMode::FreeCamera;
-            gCamera.setMode(gViewMode == ViewMode::FreeCamera ? CameraMode::FreeFly
-                                                              : CameraMode::Orbit);
-            gDirector.setEnabled(gViewMode == ViewMode::Cinematic);
-            std::cout << "[View] " << viewModeName(gViewMode) << std::endl;
+            enterView(gViewMode == ViewMode::FreeCamera ? ViewMode::Cinematic : ViewMode::FreeCamera);
         }
         if (pressed(window, GLFW_KEY_N,  normalsHeld)) { debugNormals = !debugNormals; }
         if (pressed(window, GLFW_KEY_L,  markerHeld))  { showLightMarkers = !showLightMarkers; }
@@ -813,24 +850,9 @@ int main()
         // TAB cycles the three ways of watching.
         if (pressed(window, GLFW_KEY_TAB, viewHeld))
         {
-            gViewMode = (gViewMode == ViewMode::Cinematic)  ? ViewMode::FirstPerson
-                      : (gViewMode == ViewMode::FirstPerson) ? ViewMode::FreeCamera
-                                                             : ViewMode::Cinematic;
-
-            if (gViewMode == ViewMode::Cinematic)
-            {
-                gCamera.setMode(CameraMode::Orbit);
-                gDirector.setEnabled(true);
-            }
-            else
-            {
-                // Both other modes drive position and orientation directly,
-                // which is what FreeFly already is underneath.
-                gCamera.setMode(CameraMode::FreeFly);
-                gDirector.setEnabled(false);
-            }
-
-            std::cout << "[View] " << viewModeName(gViewMode) << std::endl;
+            enterView((gViewMode == ViewMode::Cinematic)  ? ViewMode::FirstPerson
+                    : (gViewMode == ViewMode::FirstPerson) ? ViewMode::FreeCamera
+                                                           : ViewMode::Cinematic);
         }
 
         if (pressed(window, GLFW_KEY_F, cinematicHeld))
@@ -929,7 +951,9 @@ int main()
         player.setAutoFace(gViewMode != ViewMode::FirstPerson);
         if (gViewMode == ViewMode::FirstPerson)
         {
-            player.setHeading(gCamera.yaw());
+            // The camera's yaw and his heading measure angles differently:
+            // camera forward is (cos y, 0, sin y), his is (sin h, 0, cos h).
+            player.setHeading(90.0f - gCamera.yaw());
         }
 
         // --- the collapse ------------------------------------------------------
@@ -1437,12 +1461,130 @@ int main()
 
             if (autoClock > 1.0f && trial.state() == TrialState::Waiting
                 && (!std::getenv("TRIAL_TECH_SHOTS") || gTechShotsDone)
-                && (!std::getenv("TRIAL_GOURAUD_SHOTS") || gGouraudShotsDone))
+                && (!std::getenv("TRIAL_GOURAUD_SHOTS") || gGouraudShotsDone)
+                && (!std::getenv("TRIAL_VIEW_TEST") || gViewTestDone)
+                && (!std::getenv("TRIAL_OBJECT_SHOTS") || gObjChamberDone))
             {
                 // The blessed path: only a true heart is ever offered the
                 // treasure, so only it reaches the escape and the gaze.
                 std::cout << "[auto] pressing 1 (blessed)" << std::endl;
                 trial.forceOutcome(true);
+            }
+
+            // Close-ups of each key object, for the report's object section.
+            if (const char* objDir = std::getenv("TRIAL_SHOT_DIR"))
+            {
+                if (std::getenv("TRIAL_OBJECT_SHOTS"))
+                {
+                    auto shoot = [&](const char* name)
+                    {
+                        saveFrameBmp(std::string(objDir) + "/" + name + ".bmp",
+                                     gWindowWidth, gWindowHeight);
+                        std::cout << "[shot] " << name << std::endl;
+                    };
+
+                    // Four in the chamber while the trial waits: each camera
+                    // is set, held a moment, then the frame is saved.
+                    if (!gObjChamberDone && trial.state() == TrialState::Waiting)
+                    {
+                        static float objClock = 0.0f;
+                        static int   objStep  = 0;
+                        objClock += deltaTime;
+                        const char* names[5] = { "", "obj_traveller", "obj_scale", "obj_medusa", "obj_gate" };
+                        const float settle = 0.35f;
+                        if (objStep == 0 && objClock >= 0.3f)
+                        {
+                            showHud = false;
+                            gObjShot = 1;
+                            objStep = 1;
+                            objClock = 0.0f;
+                        }
+                        else if (objStep >= 1 && objStep <= 4 && objClock >= settle)
+                        {
+                            shoot(names[objStep]);
+                            objClock = 0.0f;
+                            ++objStep;
+                            if (objStep <= 4) { gObjShot = objStep; }
+                            else
+                            {
+                                gObjShot = 0;
+                                showHud = true;
+                                gObjChamberDone = true;
+                            }
+                        }
+                    }
+
+                    // The lamp, just after its lid has swung open.
+                    static bool lampTaken = false;
+                    if (!lampTaken && trial.state() == TrialState::Balanced)
+                    {
+                        if (trial.stateTime() >= 1.8f) { gObjShot = 5; showHud = false; }
+                        if (trial.stateTime() >= 2.15f)
+                        {
+                            shoot("obj_lamp");
+                            lampTaken = true;
+                            gObjShot = 0;
+                            showHud = true;
+                        }
+                    }
+
+                    // Ra's sun boat with its oars and the Ba birds.
+                    static bool boatTaken = false;
+                    if (!boatTaken && ascension.active())
+                    {
+                        if (ascension.time() >= 21.5f) { gObjShot = 6; }
+                        if (ascension.time() >= 21.85f)
+                        {
+                            shoot("obj_boat");
+                            boatTaken = true;
+                            gObjShot = 0;
+                        }
+                    }
+                }
+            }
+
+            // TAB, TAB, TAB - and is the cinematic view back where it began?
+            if (const char* viewDir = std::getenv("TRIAL_SHOT_DIR"))
+            {
+                if (std::getenv("TRIAL_VIEW_TEST") && !gViewTestDone
+                    && trial.state() == TrialState::Waiting)
+                {
+                    static float viewClock = 0.0f;
+                    static int   viewStep  = 0;
+                    viewClock += deltaTime;
+                    auto shoot = [&](const char* name)
+                    {
+                        saveFrameBmp(std::string(viewDir) + "/" + name + ".bmp",
+                                     gWindowWidth, gWindowHeight);
+                        std::cout << "[shot] " << name << "  yaw " << gCamera.yaw()
+                                  << " pitch " << gCamera.pitch() << " fov " << gCamera.fov() << std::endl;
+                    };
+                    if (viewStep == 0 && viewClock >= 0.5f)
+                    {
+                        shoot("v0_cinematic_start");
+                        enterView(ViewMode::FirstPerson);
+                        viewStep = 1;
+                    }
+                    else if (viewStep == 1 && viewClock >= 0.8f)
+                    {
+                        shoot("v1_first_person");
+                        enterView(ViewMode::FreeCamera);
+                        gCamera.zoom(6.0f);                           // scroll in
+                        gCamera.move(glm::vec3(0.4f, 1.0f, 1.0f), 1.5f); // fly up and forward
+                        viewStep = 2;
+                    }
+                    else if (viewStep == 2 && viewClock >= 1.1f)
+                    {
+                        shoot("v2_free_camera_moved");
+                        enterView(ViewMode::Cinematic);
+                        viewStep = 3;
+                    }
+                    else if (viewStep == 3 && viewClock >= 1.25f)
+                    {
+                        shoot("v3_cinematic_back");
+                        gViewTestDone = true;
+                    }
+                }
             }
 
             // The two shading models, same view, a moment apart.
@@ -1936,7 +2078,7 @@ int main()
             // Sit the camera in his head, a little forward of centre so the
             // body is behind the near plane.
             const float yawRadians = glm::radians(gCamera.yaw());
-            const glm::vec3 facing(std::sin(yawRadians), 0.0f, std::cos(yawRadians));
+            const glm::vec3 facing(std::cos(yawRadians), 0.0f, std::sin(yawRadians));   // the camera's forward
 
             gCamera.setPosition(player.position()
                               + glm::vec3(0.0f, 2.35f, 0.0f)
@@ -1967,6 +2109,57 @@ int main()
         }
 
 #ifdef TRIAL_AUTOPLAY
+        // The report's object close-ups: one camera per object.
+        if (std::getenv("TRIAL_OBJECT_SHOTS") && gObjShot != 0)
+        {
+            glm::vec3 eye(0.0f), look(0.0f);
+            if (gObjShot == 1 && scene.traveller != nullptr)          // the traveller, front three-quarter
+            {
+                const glm::vec3 p = scene.traveller->worldPosition();
+                look = p + glm::vec3(0.0f, 1.3f, 0.0f);
+                eye  = p + glm::vec3(1.9f, 2.0f, -3.4f);
+            }
+            else if (gObjShot == 2)                                     // the scale
+            {
+                look = glm::vec3(0.0f, 3.1f, -2.0f);
+                eye  = glm::vec3(2.6f, 4.3f, 4.6f);
+            }
+            else if (gObjShot == 3 && scene.medusaRoot != nullptr && scene.medusaHead != nullptr)   // Medusa
+            {
+                glm::vec3 facing = scene.medusaHead->worldForward();
+                facing.y = 0.0f;
+                facing = glm::normalize(facing);
+                const glm::vec3 side = glm::normalize(glm::cross(facing, glm::vec3(0.0f, 1.0f, 0.0f)));
+                look = scene.medusaRoot->worldPosition() + glm::vec3(0.0f, 2.4f, 0.0f);
+                eye  = look + facing * 6.2f + side * 1.6f + glm::vec3(0.0f, 0.6f, 0.0f);
+            }
+            else if (gObjShot == 4)                                     // the constellation gate
+            {
+                look = glm::vec3(0.0f, 3.3f, Tuning::kGateSlabZ - 0.3f);
+                eye  = glm::vec3(1.2f, 3.6f, Tuning::kGateSlabZ - 7.2f);
+            }
+            else if (gObjShot == 5)                                     // the Djinn lamp, lid open
+            {
+                look = glm::vec3(-6.0f, 2.1f, 1.5f);
+                eye  = glm::vec3(-2.6f, 3.4f, 5.2f);
+            }
+            else if (gObjShot == 6 && ascension.active())               // the sun boat and Ba birds
+            {
+                const glm::vec3 b = ascension.boatPosition();
+                look = b + glm::vec3(0.0f, 3.0f, 1.5f);
+                eye  = b + glm::vec3(-15.0f, 6.5f, -3.0f);
+            }
+            const glm::vec3 d = eye - look;
+            const float distance = glm::length(d);
+            if (distance > 0.1f)
+            {
+                gCamera.setTarget(look);
+                gCamera.setDistance(distance);
+                gCamera.setYaw(glm::degrees(std::atan2(d.z, d.x)));
+                gCamera.setPitch(glm::degrees(std::asin(d.y / distance)));
+            }
+        }
+
         // For the normal-mapping shots: close on the textured back wall, so
         // the relief the normal map adds is actually big enough to see.
         if (std::getenv("TRIAL_TECH_SHOTS") && gTechStep >= 4 && gTechStep <= 8)

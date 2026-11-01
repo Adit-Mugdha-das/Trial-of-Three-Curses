@@ -1216,15 +1216,23 @@ void Scene::update(float time, float deltaTime)
         // begins. Converting into the pan's local space is valid for the same
         // reason it always was - that space equals world space up to a
         // translation while the beam is level, and Placing always runs level.
+        // In first person the camera is in his head, and the heart held at
+        // his chest sat a hand's width from the eye, filling the screen. So
+        // there it is held lower, further out and smaller - at the bottom of
+        // the view, like something carried.
+        const bool firstPerson = (travellerHead != nullptr && !travellerHead->visible);
+
         glm::vec3 home = kHeartHome;
         if (traveller != nullptr && panLeft != nullptr)
         {
             const float yaw = glm::radians(traveller->rotation.y);
             const glm::vec3 forward(std::sin(yaw), 0.0f, std::cos(yaw));
 
+            const glm::vec3 right(-std::cos(yaw), 0.0f, std::sin(yaw));
             const glm::vec3 handsWorld = traveller->worldPosition()
-                                       + glm::vec3(0.0f, 2.10f, 0.0f)
-                                       + forward * 0.55f;
+                                       + glm::vec3(0.0f, firstPerson ? 2.0f : 2.10f, 0.0f)
+                                       + forward * (firstPerson ? 1.15f : 0.55f)
+                                       + right * (firstPerson ? 0.35f : 0.0f);   // in his right hand
 
             home = glm::vec3(glm::inverse(panLeft->world()) *
                              glm::vec4(handsWorld, 1.0f));
@@ -1249,7 +1257,9 @@ void Scene::update(float time, float deltaTime)
 
         // Deliberately non-uniform - wider as it flattens - which is exactly
         // the case that needs the inverse-transpose normal matrix.
-        heart->scale = glm::vec3(0.6f * pulse, 0.6f / pulse, 0.6f * pulse);
+        // Back to full size as it flies to the pan.
+        const float held = firstPerson ? glm::mix(0.38f, 1.0f, travel) : 1.0f;
+        heart->scale = glm::vec3(0.6f * pulse, 0.6f / pulse, 0.6f * pulse) * held;
     }
 
     // Snakes sway, each segment offset in phase so the chain whips rather
