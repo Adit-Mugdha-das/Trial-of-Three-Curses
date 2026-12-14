@@ -1,6 +1,6 @@
 <div align="center">
 
-# 𓂀 The Trial of Three Curses 𓂀
+# The Trial of Three Curses
 
 ### *An interactive 3D adventure through Egyptian myth, built from scratch in C++ and OpenGL*
 
@@ -23,27 +23,27 @@
 
 ---
 
-## 📜 Table of Contents
+## Table of Contents
 
-- [The Story](#-the-story)
-- [Graphics Showcase](#-graphics-showcase)
-- [Hand-Built Models](#-hand-built-models)
-- [Controls](#-controls)
-- [Build & Run](#-build--run)
-- [Project Structure](#-project-structure)
-- [By the Numbers](#-by-the-numbers)
-- [Credits](#-credits)
+- [The Story](#the-story)
+- [Graphics Showcase](#graphics-showcase)
+- [Hand-Built Models](#hand-built-models)
+- [Controls](#controls)
+- [Build & Run](#build--run)
+- [Project Structure](#project-structure)
+- [By the Numbers](#by-the-numbers)
+- [Credits](#credits)
 
 ---
 
-## 🌙 The Story
+## The Story
 
 > A lone traveller wakes in a forgotten tomb. To leave, they must survive three curses:
 > **judgement**, **the gaze**, and **the gate**.
 
 <br>
 
-### Chapter I — The Weighing of the Heart ⚖️
+### Chapter I — The Weighing of the Heart
 
 <img src="figures/initial_scene.png" width="100%" alt="Anubis chamber">
 
@@ -53,7 +53,7 @@ If it is **heavy with curses**, the traveller slowly turns to stone.
 
 <br>
 
-### Chapter II — The Djinn of the Lamp 🪔
+### Chapter II — The Djinn of the Lamp
 
 <img src="figures/trial_djinn.png" width="100%" alt="The Djinn rises from the lamp">
 
@@ -63,7 +63,7 @@ The Djinn reveals a hidden treasure and gives the traveller a small **cyan charm
 
 <br>
 
-### Chapter III — The Collapse & Medusa's Hunt 🐍
+### Chapter III — The Collapse & Medusa's Hunt
 
 <img src="figures/escape_medusa.png" width="100%" alt="Medusa chases through the collapsing chamber">
 
@@ -80,7 +80,7 @@ If she sees you for too long, your body turns to stone.
 
 <br>
 
-### Chapter IV — The Constellation Gate 🌀
+### Chapter IV — The Constellation Gate
 
 <img src="figures/sanctuary_gate.png" width="100%" alt="The sanctuary and the ring gate">
 
@@ -92,7 +92,7 @@ Turn the rings to match it and the gate sinks into the floor.
 
 <br>
 
-### Chapter V — The Garden of Lost Souls 🌿
+### Chapter V — The Garden of Lost Souls
 
 <img src="figures/garden_dawn.png" width="100%" alt="The restored garden at dawn">
 
@@ -105,7 +105,7 @@ to free a **glowing soul**. Night slowly turns to **dawn**.
 
 <br>
 
-### Chapter VI — Ascension ☀️
+### Chapter VI — Ascension
 
 <img src="figures/ascension_boat.png" width="100%" alt="Ra's sun boat above the clouds">
 
@@ -117,7 +117,7 @@ sailing toward **Ra's golden sun boat**, guarded by flying **Ba birds**.
 
 <br>
 
-### Epilogue — Written in the Stars ✨
+### Epilogue — Written in the Stars
 
 <img src="figures/final_constellation.png" width="100%" alt="The final constellation">
 
@@ -129,14 +129,14 @@ as the bright **heart star**.
 
 ---
 
-## 🎨 Graphics Showcase
+## Graphics Showcase
 
 Every effect can be switched on and off in-game, so you can see exactly what each one adds.
 
 <table>
   <tr>
-    <th width="50%">❌ Off</th>
-    <th width="50%">✅ On</th>
+    <th width="50%">Off</th>
+    <th width="50%">On</th>
   </tr>
   <tr><td colspan="2" align="center"><b>Ray-traced pool reflection</b> <code>Z</code></td></tr>
   <tr>
@@ -184,23 +184,23 @@ Every effect can be switched on and off in-game, so you can see exactly what eac
   </tr>
 </table>
 
-### ✨ What's inside
+### What's inside
 
-| | Technique | Where you see it |
-|:-:|---|---|
-| 🌳 | **Scene graph & hierarchical transforms** | Scale, lamp lid, sun boat oars, Ba bird wings |
-| 💡 | **Blinn–Phong & Gouraud shading** | Directional, point and spot lights; the heart is a moving light |
-| 🌑 | **Shadow mapping with PCF** | Pillars, statues, falling debris |
-| 🧱 | **Textures + specular + normal maps** | Procedurally generated stone, sand and gold |
-| 🔥 | **Instanced billboard particles** | Djinn, fireflies, dust, souls, river of souls |
-| 🎞️ | **Post-processing, bloom, SSAO** | Stone-grey gaze effect, vignette, glow |
-| 🪞 | **Shader ray tracing** | Pool reflects up to 48 boxes and 40 ellipsoids |
-| 👁️ | **Line-of-sight testing** | Medusa's gaze checks several body points, so pillars give partial cover |
-| 🎥 | **Four camera modes** | Cinematic, first-person, orbit, free-fly |
+| Technique | Where you see it |
+|---|---|
+| **Scene graph & hierarchical transforms** | Scale, lamp lid, sun boat oars, Ba bird wings |
+| **Blinn–Phong & Gouraud shading** | Directional, point and spot lights; the heart is a moving light |
+| **Shadow mapping with PCF** | Pillars, statues, falling debris |
+| **Textures + specular + normal maps** | Procedurally generated stone, sand and gold |
+| **Instanced billboard particles** | Djinn, fireflies, dust, souls, river of souls |
+| **Post-processing, bloom, SSAO** | Stone-grey gaze effect, vignette, glow |
+| **Shader ray tracing** | Pool reflects up to 48 boxes and 40 ellipsoids |
+| **Line-of-sight testing** | Medusa's gaze checks several body points, so pillars give partial cover |
+| **Four camera modes** | Cinematic, first-person, orbit, free-fly |
 
 ---
 
-## 🗿 Hand-Built Models
+## Hand-Built Models
 
 Every character and prop is built in code from simple shapes. No model files are loaded.
 
@@ -219,7 +219,7 @@ Every character and prop is built in code from simple shapes. No model files are
 
 ---
 
-## 🎮 Controls
+## Controls
 
 ### Playing
 
@@ -249,7 +249,7 @@ Every character and prop is built in code from simple shapes. No model files are
 
 ---
 
-## 🛠️ Build & Run
+## Build & Run
 
 **You need:** Windows and [MSYS2](https://www.msys2.org/) with the UCRT64 toolchain.
 
@@ -274,7 +274,7 @@ Then, from the project folder in **PowerShell**:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 Trial of Three Curses/
@@ -304,19 +304,19 @@ Trial of Three Curses/
 
 ---
 
-## 📊 By the Numbers
+## By the Numbers
 
 <div align="center">
 
-| 🏛️ **2** worlds | 👤 **7** stone travellers | 👻 **150** river souls | 🚣 **8** oars |
+| **2** worlds | **7** stone travellers | **150** river souls | **8** oars |
 |:-:|:-:|:-:|:-:|
-| 🐦 **5** Ba birds | 🎬 **~44 s** ascension | 🧩 **3** gate rings | 📄 **~18k** lines of C++ & GLSL |
+| **5** Ba birds | **~44 s** ascension | **3** gate rings | **~18k** lines of C++ & GLSL |
 
 </div>
 
 ---
 
-## 🙏 Credits
+## Credits
 
 **Made by Adit Mugdha Das** (Roll 2107118)
 Dept. of Computer Science & Engineering, **Khulna University of Engineering & Technology**
@@ -327,12 +327,12 @@ Dept. of Computer Science & Engineering, **Khulna University of Engineering & Te
 
 **Built with** [GLFW](https://www.glfw.org/) · [GLAD](https://glad.dav1d.de/) · [GLM](https://github.com/g-truc/glm) · [stb](https://github.com/nothings/stb)
 
-📖 Full write-up: [report.pdf](report.pdf)
+Full write-up: [report.pdf](report.pdf)
 
 <br>
 
 <div align="center">
 
-*𓋹 May your heart be lighter than a feather. 𓋹*
+*May your heart be lighter than a feather.*
 
 </div>
