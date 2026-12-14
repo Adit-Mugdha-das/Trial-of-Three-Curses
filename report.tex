@@ -45,32 +45,40 @@
 
     \centering
 
+    \includegraphics[width=0.16\textwidth]{logo.png}\\[0.6cm]
+
     {\Large\textbf{Khulna University of Engineering \& Technology}}\\[0.25cm]
 
-    {\large Department of Computer Science and Engineering}\\[1.4cm]
-
-    % Uncomment if the KUET logo is available
-    % \includegraphics[width=0.16\textwidth]{kuet_logo.png}\\[0.8cm]
+    {\large Department of Computer Science and Engineering}\\[1.2cm]
 
     {\Large\textbf{Computer Graphics Project Report}}\\[0.7cm]
 
     {\Huge\textbf{The Trial of Three Curses}}\\[0.45cm]
 
-    {\large An Interactive 3D Adventure Using OpenGL}\\[1.5cm]
+    {\large An Interactive 3D Adventure Using OpenGL}\\[1.2cm]
 
-    \begin{tabular}{ll}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}p{0.2\textwidth} p{0.6\textwidth}@{}}
 
-        \textbf{Course Title:} & Computer Graphics \\
+        \textbf{Course Title:} & Computer Graphics and Image Processing Laboratory \\
 
-        \textbf{Course Code:} & [Course Code] \\
+        \textbf{Course Code:} & CSE 4102 \\
 
-        \textbf{Submitted To:} & [Teacher Name] \\
+        \textbf{Year / Term:} & 4th Year, 1st Term \\[0.5cm]
 
-        \textbf{Submitted By:} & [Student/Team Name] \\
+        \textbf{Submitted By:} & \textbf{Adit Mugdha Das} \\
+                               & Roll: 2107118 \\
+                               & Department of Computer Science and Engineering \\
+                               & Khulna University of Engineering \& Technology \\[0.5cm]
 
-        \textbf{Roll:} & 2107118 \\
-
-        \textbf{Department:} & Computer Science and Engineering \\
+        \textbf{Submitted To:} & \textbf{Md Tajmilur Rahman} \\
+                               & Lecturer \\
+                               & Department of Computer Science and Engineering \\
+                               & Khulna University of Engineering \& Technology \\[0.5cm]
+                               & \textbf{Md. Mubtashim Abrar Nihal} \\
+                               & Lecturer \\
+                               & Department of Computer Science and Engineering \\
+                               & Khulna University of Engineering \& Technology \\[0.5cm]
 
     \end{tabular}
 
@@ -85,28 +93,13 @@
 \end{titlepage}
 
 
-% =========================================================
-% ACKNOWLEDGMENT
-% =========================================================
-
 \section*{Acknowledgment}
 \addcontentsline{toc}{section}{Acknowledgment}
-
-We would like to express our sincere gratitude to our course instructor,
-\textbf{[Teacher Name]}, for the guidance, suggestions, and feedback provided
-throughout the development of this project. The project gave us the opportunity
-to apply both fundamental and advanced computer graphics concepts within a
-complete interactive real-time application.
-
-During the development of \textit{The Trial of Three Curses}, we worked with
-3D transformations, hierarchical modeling, coordinate systems, camera control,
-lighting and shading, shadow mapping, textures, normal mapping, particle
-animation, post-processing, procedural effects, collision detection, and
-ray-traced reflection. We also acknowledge the use of OpenGL, GLFW, GLAD, and
-GLM, which provided the rendering, window-management, input, and mathematical
-support required for the implementation.
-
+ 
+I would like to express my sincere gratitude to my respected course instructors, \textbf{Md Tajmilur Rahman} and \textbf{Md. Mubtashim Abrar Nihal}, Lecturers, Department of Computer Science and Engineering, KUET, for their valuable guidance, encouragement, and constructive feedback throughout this project. They were always very helpful, approachable, and understanding, and their clear explanations made difficult concepts easier to understand and apply. Their support and patience gave me the confidence to complete the project successfully. I am also grateful to the Department of CSE, KUET, and to everyone who supported me directly or indirectly during the completion of this work.
+ 
 \clearpage
+ 
 
 
 % =========================================================
@@ -205,6 +198,70 @@ The main objectives of the project were:
     narrative rather than isolated demonstrations.
 
 \end{itemize}
+
+\subsection{Technical Overview}
+
+The project is implemented in C++ using the OpenGL 3.3 core profile together
+with GLSL shaders. Table~\ref{tab:technical_overview} summarises the main
+technologies, rendering methods, and system components used in the
+implementation.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{p{0.28\textwidth} p{0.62\textwidth}}
+        \toprule
+        \textbf{Component} & \textbf{Implementation} \\
+        \midrule
+        Language & C++ \\
+        Graphics API & OpenGL 3.3 Core Profile with GLSL \\
+        Libraries & GLFW, GLAD, GLM \\
+        Scene representation & Scene graph with hierarchical transformations \\
+        Surface rendering & Textures, normal mapping, Blinn--Phong and Gouraud shading \\
+        Lighting & Directional, point, spot, emissive effects \\
+        Shadows & Depth-based shadow mapping with PCF \\
+        Particles & Billboard particles, instanced rendering, additive blending \\
+        Post-processing & Off-screen framebuffer + full-screen shader \\
+        Advanced rendering & Shader-based ray-traced garden-pool reflection \\
+        Camera & Cinematic, first-person, orbit, free-fly \\
+        \bottomrule
+    \end{tabular}
+    \caption{Technical overview of the project implementation.}
+    \label{tab:technical_overview}
+\end{table}
+
+\subsection{Implemented Graphics Requirements}
+
+The graphics concepts covered by the course are not demonstrated in isolation
+but are applied to concrete objects and events within the adventure.
+Table~\ref{tab:graphics_requirements} maps each concept to the parts of the
+project in which it is used.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{p{0.30\textwidth} p{0.60\textwidth}}
+        \toprule
+        \textbf{Graphics concept} & \textbf{Project examples} \\
+        \midrule
+        Translation & Traveller, Medusa, debris, souls \\
+        Rotation & Scale beam, lamp lid, gate rings, collapse pieces, oars, Ba wings \\
+        Scaling & Heart pulse, particle effects, vegetation restoration \\
+        Composite / hierarchical transformation & Scale, lamp, collapse, sun boat, Ba birds \\
+        Viewing / projection & Perspective and multiple camera modes \\
+        Texture mapping & Diffuse, specular, and normal textures \\
+        Lighting / shading & Blinn--Phong and Gouraud shading with directional, point, and spot lights \\
+        Shadows & Shadow mapping with PCF \\
+        Motion / animation & Djinn, collapse, Medusa, garden restoration, ascension \\
+        Interaction & Movement, gaze cover, gate puzzle, sanctuary, hazards \\
+        Particle effects & Djinn, fireflies, dust, souls, sun ray, river of souls \\
+        Post-processing & Petrification desaturation, vignette, and tint \\
+        Ray tracing & Garden-pool reflection using box and ellipsoid intersections \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mapping of graphics concepts to their use in the project.}
+    \label{tab:graphics_requirements}
+\end{table}
 
 
 % =========================================================
@@ -415,7 +472,7 @@ single parent rotation can animate an entire connected structure.
 \subsection{Coordinate Systems and Camera}
 
 The renderer uses the standard sequence of model, world, view, and projection
-transformations. A vertex is initially defined relative to its own object. The
+transformations \cite{hearn}. A vertex is initially defined relative to its own object. The
 model matrix places it into world space, the view matrix expresses the world
 relative to the camera, and the projection matrix converts the result into the
 perspective view required for rasterization. The complete transformation is
@@ -504,11 +561,11 @@ This prevents scaling operations, such as the pulsing heart and growing objects,
 from incorrectly distorting the surface normals.
 
 % ---------------------------------------------------------
-% 3.5 Lighting and Blinn--Phong Shading
-%     Equations and explanation only (no artificial comparison)
+% 3.5 Lighting, Blinn--Phong and Gouraud Shading
+%     Equations + Blinn--Phong vs Gouraud comparison figure
 % ---------------------------------------------------------
 
-\subsection{Lighting and Blinn--Phong Shading}
+\subsection{Lighting, Blinn--Phong and Gouraud Shading}
 
 The scene uses directional, point, and spot lights. Directional lighting is
 used for broad environmental illumination, including the transition toward
@@ -528,7 +585,8 @@ For point and spot lights, intensity decreases with distance using
 where $d$ is the distance to the light, while $k_c$, $k_l$, and $k_q$ are the
 constant, linear, and quadratic attenuation terms.
 
-The main surface shader uses a Blinn--Phong lighting model \cite{learnopengl}.
+The main surface shader uses a Blinn--Phong lighting model
+\cite{blinn,learnopengl}.
 The total illumination can be described as
 
 \begin{equation}
@@ -566,6 +624,41 @@ techniques allow the same lighting system to support dark stone chambers,
 magical cyan effects, warm golden surfaces, the restored garden, and the final
 sky environment.
 
+In addition to the per-fragment Blinn--Phong shader, the project implements
+Gouraud shading so that the two shading models can be compared directly. In
+Gouraud shading the lighting equation is evaluated only at the vertices of each
+triangle, and the resulting colours are interpolated across the surface during
+rasterization. In Blinn--Phong shading, the surface normal and position are
+interpolated instead, and the lighting equation is evaluated again for every
+fragment. Gouraud shading is therefore cheaper, since the lighting calculation
+runs once per vertex, but a specular highlight that falls between vertices can
+be weakened or lost, and highlights can appear less smooth on large triangles.
+Per-fragment Blinn--Phong shading keeps the highlight sharper and makes it
+follow the shape of the surface more accurately.
+
+Figure~\ref{fig:shading_comparison} renders the same view with both shading
+models. The geometry, materials, camera, and lights are unchanged, so the
+visible difference comes only from whether the lighting is calculated per
+vertex or per fragment.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{blinn_phong_shading.png}
+        \caption{Blinn--Phong (per-fragment) shading.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{gouraud_shading.png}
+        \caption{Gouraud (per-vertex) shading.}
+    \end{subfigure}
+    \caption{Comparison of the same chamber view rendered with Blinn--Phong
+    shading and Gouraud shading.}
+    \label{fig:shading_comparison}
+\end{figure}
+
 % ---------------------------------------------------------
 % 3.6 Shadow Mapping
 %     Figure: shadow OFF / ON
@@ -573,7 +666,8 @@ sky environment.
 
 \subsection{Shadow Mapping}
 
-Real-time shadows are generated using shadow mapping. The scene is first
+Real-time shadows are generated using shadow mapping \cite{williams,learnopengl}.
+The scene is first
 rendered from the position of the shadow-casting light, where the depth of the
 closest visible surface is stored in a depth texture. During the normal camera
 render, each fragment is transformed into the same light-space coordinate
@@ -719,7 +813,7 @@ full-screen post-processing disabled and enabled.
 \subsection{Ray-Traced Pool Reflection}
 
 The Garden of Lost Souls contains a water surface that uses actual reflection
-rays inside the fragment shader. For each relevant water fragment, a ray is
+rays inside the fragment shader \cite{whitted}. For each relevant water fragment, a ray is
 described as
 
 \begin{equation}
@@ -802,7 +896,421 @@ reflection-ray calculation to the garden pool.
 
 
 % =========================================================
-% 4. INTERACTIVE SYSTEMS AND ENVIRONMENTAL DESIGN
+% 4. OBJECT MODELING AND TRANSFORMATION CALCULATIONS
+% =========================================================
+
+\clearpage
+\section{Object Modeling and Transformation Calculations}
+\label{sec:objects}
+
+Every object in the project is assembled from five unit primitives: a cube of
+side $1$, a sphere of radius $0.5$, a cylinder and a cone of radius $0.5$ and
+height $1$ (centred on the origin, axis along $y$), and a torus of major radius
+$0.5$. A scene node places a primitive with a position $\vec{p}$, Euler angles
+$(\gamma_x,\gamma_y,\gamma_z)$, a scale $\vec{s}$ and an optional pivot
+$\vec{c}$, about which it rotates. Its local and world matrices are
+
+\begin{equation}
+    M_{\mathrm{local}} = T(\vec{p}+\vec{c})\,R_y(\gamma_y)\,R_x(\gamma_x)\,R_z(\gamma_z)\,
+    T(-\vec{c})\,S(\vec{s}),
+    \qquad
+    M_{\mathrm{world}} = M_{\mathrm{parent}}\,M_{\mathrm{local}} .
+    \label{eq:node_matrix}
+\end{equation}
+
+The following subsections show six key objects: how each is built, and the
+calculations that position and animate it. All values are taken directly from
+the implementation (distances in world units, angles in degrees).
+
+% ---------------------------------------------------------
+\subsection{The Traveller}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_traveller.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l l}
+            \toprule
+            \textbf{Part} & \textbf{Primitive} & \textbf{Position} & \textbf{Scale} \\
+            \midrule
+            Root & -- & $(0,0,5.5)$, $\gamma_y{=}180$ & -- \\
+            Legs (2) & cylinder & $(\pm0.22,0.6,0)$ & $(0.26,1.2,0.26)$ \\
+            Torso & cube & $(0,1.75,0)$ & $(0.8,1.2,0.42)$ \\
+            Upper body & node & -- & $(1.25,0.83,2.38)$ \\
+            Head & sphere & $(0,0.9,0)$ & $(0.5,0.56,0.5)$ \\
+            Arms (2) & cylinder & $(\pm0.55,0.05,0)$, $\gamma_z{=}\pm10$ & $(0.2,1,0.2)$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{The traveller, holding the heart, and the nodes he is built from.
+    The legs pivot at the hip, $\vec{c}=(0,0.6,0)$, and the arms at the
+    shoulder, $\vec{c}=(0,0.5,0)$, so a rotation swings each limb from its joint.}
+    \label{fig:obj_traveller}
+\end{figure}
+
+\textbf{Cancelling a parent's scale.} The torso is a non-uniform box, and the
+head and arms are children of it. To let them be placed in ordinary units, an
+intermediate \emph{upper body} node applies the reciprocal of the torso scale,
+$\left(\tfrac{1}{0.8},\tfrac{1}{1.2},\tfrac{1}{0.42}\right)=(1.25,0.83,2.38)$,
+so that $S_{\mathrm{torso}}S_{\mathrm{upper}}=I$. The head centre then lies at
+
+\begin{equation}
+    \vec{h} = T(0,0,5.5)\,R_y(180^\circ)\,T(0,1.75,0)\,
+    \underbrace{S_{\mathrm{torso}}S_{\mathrm{upper}}}_{I}\,(0,0.9,0)^{T}
+    = (0,\;2.65,\;5.5),
+\end{equation}
+
+and its top at $2.65+0.56\times0.5=2.93$.
+
+\textbf{Movement.} With a target velocity $\vec{v}^{*}=5.6\,\hat{\vec{d}}$
+(unit input direction $\hat{\vec{d}}$, so diagonals are not faster), each frame
+changes the velocity by at most $a\,\Delta t$, with $a=26$:
+
+\begin{equation}
+    \vec{v}_{n+1}=\vec{v}_{n}+\operatorname{clamp}_{|\cdot|\le a\Delta t}
+    \!\left(\vec{v}^{*}-\vec{v}_{n}\right),
+    \qquad
+    \vec{p}_{n+1}=\vec{p}_{n}+\vec{v}_{n+1}\Delta t .
+\end{equation}
+
+He therefore reaches full speed in $5.6/26\approx0.22$\,s, or about 13 frames
+at 60 frames per second, and his heading turns toward his velocity by at most
+$720^\circ/\mathrm{s}$, i.e.\ $12^\circ$ per frame.
+
+% ---------------------------------------------------------
+\subsection{Anubis's Scale and the Heart}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_scale.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l l}
+            \toprule
+            \textbf{Part} & \textbf{Primitive} & \textbf{Position} & \textbf{Scale} \\
+            \midrule
+            Root & -- & $(0,0,-2)$ & -- \\
+            Base & cylinder & $(0,0.25,0)$ & $(2.6,0.5,2.6)$ \\
+            Pillar & cylinder & $(0,2.6,0)$ & $(0.3,4.2,0.3)$ \\
+            Beam & cube & $(0,4.75,0)$ & $(4.6,0.14,0.14)$ \\
+            Arms (2) & node & $(\pm0.455,0,0)$ beam-local & $\left(\tfrac{1}{4.6},\tfrac{1}{0.14},\tfrac{1}{0.14}\right)$ \\
+            Chains (2) & cylinder & $(0,-0.65,0)$ & $(0.06,1.3,0.06)$ \\
+            Pans (2) & cylinder & $(0,-1.3,0)$ & $(1.5,0.08,1.5)$ \\
+            Heart & sphere & $(0,0.35,0)$ on left pan & $(0.6,0.6,0.6)$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{The scale: beam, chains, pans, the heart on the left pan and the
+    feather on the right. Everything below the beam is a descendant of it.}
+    \label{fig:obj_scale}
+\end{figure}
+
+\textbf{Verdict angle.} The heart's weight $w\in[0,1]$ sets the beam's
+rotation about $z$, with a maximum tilt of $20^\circ$:
+
+\begin{equation}
+    \theta_{\mathrm{beam}} = 20^\circ\cdot\operatorname{clamp}\bigl(2(w-0.5),-1,1\bigr).
+\end{equation}
+
+A true heart, $w=0.5$, gives $\theta=0^\circ$; a heavy heart, $w=0.88$, gives
+$\theta=20\times0.76=15.2^\circ$. The arms sit at $\pm0.455\times4.6=\pm2.093$
+from the pivot, so the left chain's top moves to
+
+\begin{equation}
+    R_z(15.2^\circ)\begin{pmatrix}-2.093\\0\end{pmatrix}
+    =\begin{pmatrix}-2.093\cos15.2^\circ\\-2.093\sin15.2^\circ\end{pmatrix}
+    =\begin{pmatrix}-2.020\\-0.549\end{pmatrix},
+\end{equation}
+
+that is, the heart's pan drops by $0.55$ while the other rises by the same
+amount. Each pan is given the opposite rotation, $\theta_{\mathrm{pan}}=-\theta_{\mathrm{beam}}$,
+so its world rotation $\theta_{\mathrm{beam}}+\theta_{\mathrm{pan}}=0$ and it
+hangs level.
+
+\textbf{Heart flight and pulse.} During the 2\,s placing stage the heart moves
+from the traveller's hands $\vec{H}$ to its rest point $\vec{R}$ on the pan
+along an arc of height $1.7$, using the eased parameter
+$s=\operatorname{smoothstep}(t)$:
+
+\begin{equation}
+    \vec{P}(s)=(1-s)\,\vec{H}+s\,\vec{R}+\bigl(0,\;1.7\sin(\pi s),\;0\bigr),
+    \qquad
+    \vec{s}_{\mathrm{heart}}=0.6\,\bigl(k,\;k^{-1},\;k\bigr),\;\;
+    k=1+0.07\sin\bigl((5+3.5s)\,t\bigr).
+\end{equation}
+
+The arc peaks $1.7$ above the straight line at $s=0.5$, and the non-uniform
+pulse (wider as it flattens) beats faster as the heart is judged.
+
+% ---------------------------------------------------------
+\subsection{The Djinn Lamp}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_lamp.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l l}
+            \toprule
+            \textbf{Part} & \textbf{Primitive} & \textbf{Position} & \textbf{Scale} \\
+            \midrule
+            Root & -- & $(-6,0,1.5)$ & -- \\
+            Pedestal & cylinder & $(0,0.55,0)$ & $(2,1.1,2)$ \\
+            Body & sphere & $(0,1.55,0)$ & $(1.7,1,1.3)$ \\
+            Spout & cone & $(-1.15,1.6,0)$, $\gamma_z{=}78$ & $(0.34,1.1,0.34)$ \\
+            Handle & torus & $(1.05,1.7,0)$, $\gamma{=}(0,90,90)$ & $(1,1,1)$ \\
+            Lid & cone & $(0,2.12,0)$, $\vec{c}{=}(-0.32,0,0)$ & $(0.7,0.4,0.7)$ \\
+            Column & cylinder & $(0,2.2,0)$ & $(0.55,3.2,0.55)$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{The lamp just after the lid has swung open on its hinge, with the
+    energy column and its five rings rising above it.}
+    \label{fig:obj_lamp}
+\end{figure}
+
+\textbf{Hinged lid.} The lid's pivot $\vec{c}=(-0.32,0,0)$ places the hinge at
+its rim. By Equation~\ref{eq:node_matrix} the hinge point $\vec{p}+\vec{c}$
+stays fixed while the lid's centre turns about it. When fully open,
+$\gamma_z=82^\circ$, the centre moves from $(0,\,2.12)$ to
+
+\begin{equation}
+    (\vec{p}+\vec{c})+R_z(82^\circ)(-\vec{c})
+    =\begin{pmatrix}-0.32\\2.12\end{pmatrix}
+    +\begin{pmatrix}0.32\cos82^\circ\\0.32\sin82^\circ\end{pmatrix}
+    =\begin{pmatrix}-0.276\\2.437\end{pmatrix},
+\end{equation}
+
+lifting it by $0.317$. Without the pivot the same rotation would spin the lid
+in place, through the lamp body. The opening angle follows
+$\gamma_z(t)=82^\circ\cdot\operatorname{easeOutBack}\bigl(\min(1,\,t/0.35)\bigr)$
+over the blessing stage, so the lid overshoots slightly and settles.
+
+\textbf{Rings riding the column.} The five rings are children of the column,
+at column-local heights $y_k=-0.5+k/4$. The column's scale $3.2$ and position
+$2.2$ map them to world heights $2.2+3.2\,y_k=0.6+0.8k$, i.e.\
+$0.6,\,1.4,\,2.2,\,3.0,\,3.8$. Each ring also applies the reciprocal of the
+column's scale, $\left(\tfrac{2.6}{0.55},\tfrac{0.4}{3.2},\tfrac{2.6}{0.55}\right)$,
+so that it appears $2.6\times0.4\times2.6$ in the world.
+
+% ---------------------------------------------------------
+\subsection{Medusa}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_medusa.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l}
+            \toprule
+            \textbf{Part} & \textbf{Construction} & \textbf{Placement} \\
+            \midrule
+            Root & node & $(6,0,-1.5)$, $\gamma_y{=}-35$ \\
+            Serpent tail & 44 ellipsoids & along a rising coil \\
+            Body & 4 spheres + collar & waist $1.9$ to neck $3.5$ \\
+            Arms (2) & shoulder + elbow pivots & $(\pm0.68,3.18,0.04)$, $\gamma_x{=}-55$ \\
+            Head & node, 6 parts & $(0,3.85,0)$, aims at the traveller \\
+            Snake hair & $12\times5$ segment chains & two rings round the head \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{Medusa: a serpent tail, a jewelled body, two jointed arms, and
+    twelve five-segment snakes, all following the head's rotation.}
+    \label{fig:obj_medusa}
+\end{figure}
+
+\textbf{Serpent coil.} The tail is a sequence of $44$ ellipsoids. For segment
+$i$, $u=i/43$ runs from tip to waist; its thickness is $r(u)=0.12+0.52\,u^{0.8}$.
+For the first $72\%$, with $v=u/0.72$,
+
+\begin{equation}
+    \varphi=-90^\circ+558^\circ v,\qquad
+    \rho=1.08-0.45v,\qquad
+    \vec{P}=\bigl(\rho\cos\varphi,\;\tfrac{r}{2}+0.03+0.22v,\;\rho\sin\varphi\bigr),
+\end{equation}
+
+i.e.\ $1.55$ turns closing from radius $1.08$ to $0.63$, after which the body
+rises to the waist at height $1.85$. The tip ($u=0$) is at $(0,\,0.09,\,-1.08)$,
+behind her; the end of the coil ($u=0.72$, $r=0.52$) is at
+$(-0.195,\,0.51,\,0.599)$. Each ellipsoid is stretched along and turned to
+face the path's tangent $\hat{\vec{t}}=\operatorname{normalize}(\vec{P}_{i+1}-\vec{P}_{i-1})$:
+$\gamma_y=\operatorname{atan2}(t_x,t_z)$, $\gamma_x=-\arcsin t_y$.
+
+\textbf{Aiming the head.} The traveller's position is brought into Medusa's
+own space, $\vec{d}=M_{\mathrm{root}}^{-1}\vec{x}_{\mathrm{trav}}-\vec{p}_{\mathrm{head}}$,
+and the head is turned by
+
+\begin{equation}
+    \gamma_y=\operatorname{atan2}(d_x,d_z),\qquad
+    \gamma_x=\operatorname{atan2}\!\bigl(-d_y,\sqrt{d_x^{2}+d_z^{2}}\bigr),
+\end{equation}
+
+approached each frame by the fraction $\min(1,20\,\Delta t)$. Because the eyes
+and snakes are children of the head, they follow automatically.
+
+\textbf{Snake hair.} Each of the $60$ segments is a child of the one below it
+and is rotated by
+
+\begin{equation}
+    \gamma_x=12^\circ+A_x\sin(\omega t+\phi),\qquad
+    \gamma_z=A_z\sin(0.72\,\omega t+1.4\,\phi),
+\end{equation}
+
+with $A_x=7+15a$, $A_z=5+11a$, $\omega=1.8+3.4a$ for agitation $a\in[0,1]$,
+and phase $\phi=0.9\,\mathrm{snake}+0.55\,\mathrm{segment}$. Since the
+rotations compose along each chain, $R_1R_2\cdots R_5$, the bend accumulates:
+fully roused ($a=1$), each segment can reach $12+22=34^\circ$, so a snake can
+curl through up to $170^\circ$. The arms use the same idea at the shoulder,
+$\gamma_x=-55-20a+(6+6a)\sin\bigl((1.3+1.5a)\,t\bigr)$, reaching further for
+the traveller as she is roused.
+
+% ---------------------------------------------------------
+\subsection{The Constellation Gate}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_gate.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l}
+            \toprule
+            \textbf{Part} & \textbf{Primitive} & \textbf{Placement} \\
+            \midrule
+            Slab & cube & $(0,3.5,71.5)$ \\
+            Ring pivots $k{=}0,1,2$ & node & $(0,3.3,71.2-0.1(k{+}1))$ \\
+            Ring discs & cylinder, $\gamma_x{=}90$ & radii $2.5,\,1.8,\,1.1$ \\
+            Notches & cone & at band radius $2.15,\,1.45,\,0.8$ \\
+            Carved marks & cube $\times5$ per ring & every $60^\circ$ \\
+            Sockets & sphere $\times6$ & radius $2.9$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{The constellation gate: three concentric rings, each on its own
+    pivot, with gold notches and carved marks that turn with it.}
+    \label{fig:obj_gate}
+\end{figure}
+
+\textbf{Ring geometry.} A ring's disc is a cylinder turned $90^\circ$ about $x$,
+so its axis lies along $z$ and the ring turns with a single rotation $R_z$ of
+its pivot. The pivots are offset by $0.1$ in depth so that each smaller disc
+sits in front of the larger one, leaving only a band of each visible. Mark $m$
+on ring $k$ lies on the band of radius $b_k$ at
+
+\begin{equation}
+    \vec{q}_{k,m}=\bigl(b_k\sin(60^\circ m),\;b_k\cos(60^\circ m)\bigr),
+    \qquad\text{e.g.}\;\;\vec{q}_{0,1}=(2.15\times0.866,\;2.15\times0.5)=(1.862,\;1.075).
+\end{equation}
+
+\textbf{Turning.} Each ring has six positions, $\theta^{*}=60^\circ\cdot s_k$.
+The displayed angle eases toward it each frame,
+$\theta\leftarrow\theta+(\theta^{*}-\theta)\min(1,10\,\Delta t)$. At 60 frames
+per second the gap shrinks by a factor $5/6$ each frame, so $95\%$ of a turn
+completes in $\ln0.05/\ln(5/6)\approx16$ frames ($0.27$\,s). The automatic
+solver takes the shortest way round,
+$d=(s^{*}-s)\bmod 6$, turning $d$ steps if $d\le3$ and $d-6$ otherwise; a ring
+at step $0$ that must reach step $5$ therefore turns once backwards
+($-60^\circ$) rather than five times forwards.
+
+% ---------------------------------------------------------
+\subsection{Ra's Sun Boat and the Ba Birds}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[c]{0.36\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{obj_boat.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.61\textwidth}
+        \centering
+        \footnotesize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{l l l l}
+            \toprule
+            \textbf{Part} & \textbf{Primitive} & \textbf{Position} & \textbf{Scale} \\
+            \midrule
+            Hull & cube & $(0,0,0)$ & $(2.4,0.8,9)$ \\
+            Prow, stern & cone & $(0,1.4,\pm5)$, $\gamma_x{=}\pm35$ & $(0.9,3.2,0.9)$ \\
+            Sun disc & sphere & $(0,3.3,2.6)$ & $1.8$ \\
+            Oar pivots (8) & node & $(\pm1.25,0.3,-2.4{+}1.6k)$ & -- \\
+            Oars (8) & cylinder & $(\pm1.5,-1,0)$ & $(0.12,4,0.12)$ \\
+            Blades (8) & cube & $(\pm2.9,-2,0)$ & $(0.1,0.9,0.5)$ \\
+            Ba body & sphere & $(0,0,0)$ & $(0.95,0.8,1.9)$ \\
+            Wing pivots & node & $(\pm0.3,0.2,0.1)$ & -- \\
+            Wings & cube & $(\pm1.1,0,0)$ & $(2,0.1,1.15)$ \\
+            \bottomrule
+        \end{tabular}
+    \end{minipage}
+    \caption{Ra's sun boat with its eight oars, lamps and sun disc, escorted by
+    the Ba birds, each a body with two wings on shoulder pivots.}
+    \label{fig:obj_boat}
+\end{figure}
+
+\textbf{Boat motion.} At ascension time $t$ the boat sails toward the sun and
+rocks gently:
+
+\begin{equation}
+    z(t)=z_0+70+25\,\operatorname{clamp}\!\left(\tfrac{t-14}{20},0,1\right),
+    \qquad
+    y(t)=96+0.25\sin(1.3\,t).
+\end{equation}
+
+\textbf{Rowing.} Every oar hangs from a pivot at the hull's edge, so one
+rotation about $x$ moves the whole oar and its blade:
+$\gamma_x^{(i)}=28^\circ\sin\bigl(2.2\,t+0.15\,(i\bmod 4)\bigr)$, a stroke
+every $2\pi/2.2\approx2.86$\,s, the four oars on a side slightly out of step.
+A rotation about $x$ keeps the blade's $x$ coordinate, so the blade, $2.0$
+below the pivot, sweeps an arc of radius $2.0$ through $56^\circ$, a length of
+$2.0\times0.977\approx1.95$ per stroke.
+
+\textbf{Flapping and flight.} Each wing pivot rolls about $z$ by
+$\pm\bigl(10^\circ+32^\circ\sin(7t+p)\bigr)$, between $-22^\circ$ and $42^\circ$,
+about $1.1$ beats per second, while the bird banks by $12^\circ\cos(0.7t+p)$
+and pitches by $-6^\circ\sin(7t+p)$. Its position combines the boat's, a fixed
+offset $\vec{o}$ and a slow weave:
+
+\begin{equation}
+    \vec{x}_{\mathrm{bird}}(t)=\vec{x}_{\mathrm{boat}}(t)+\vec{o}
+    +\bigl(1.2\sin(0.7t+p),\;0.8\sin(1.3t+p),\;1.5\sin(0.5t+p)\bigr),
+\end{equation}
+
+with a different phase $p$ for each of the five birds, so they never move in
+unison.
+
+
+% =========================================================
+% 5. INTERACTIVE SYSTEMS AND ENVIRONMENTAL DESIGN
 % =========================================================
 
 \section{Interactive Systems and Environmental Design}
@@ -1134,9 +1642,93 @@ inside the chamber. Figure~\ref{fig:garden_results} demonstrates the larger
 environmental transformation after the gate, including garden restoration,
 ray-traced reflection, soul animation, and the final ascension sequence.
 
+\subsection{Implementation Statistics}
+
+Table~\ref{tab:statistics} lists the main fixed implementation values of the
+project.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{p{0.55\textwidth} p{0.32\textwidth}}
+        \toprule
+        \textbf{Item} & \textbf{Value} \\
+        \midrule
+        Ray-tracing box primitives & Up to 48 \\
+        Ray-tracing ellipsoid primitives & Up to 40 \\
+        Petrified travellers & 7 \\
+        Ascension river souls & 150 \\
+        Ra's sun-boat oars & 8 \\
+        Ba birds & 5 \\
+        Ascension cinematic & Approximately 44 seconds \\
+        \bottomrule
+    \end{tabular}
+    \caption{Implementation statistics of the project.}
+    \label{tab:statistics}
+\end{table}
+
 
 % =========================================================
-% 6. LIMITATIONS AND FUTURE WORK
+% 6. DISCUSSION
+% =========================================================
+
+\section{Discussion}
+
+The scene graph proved to be the most useful structural decision in the
+project. Because every composite object is stored as a set of parent--child
+nodes, a transformation applied to a parent automatically propagates to all of
+its descendants, and the same mechanism could be reused for the Anubis scale,
+the lamp lid, the collapsing chamber sections, Ra's sun boat, and the Ba birds.
+One practical difficulty appeared in the scale: when the beam tilts, its child
+pans would normally tilt with it, which looks unnatural for a weighing scale.
+This was solved by applying an opposite rotation to each pan, so that the pans
+remain approximately horizontal while the heart and feather, which are
+children of the pans, still follow them correctly.
+
+A second design decision was to separate systems that might initially appear to
+belong together. Medusa's pursuit and her gaze are handled independently, so
+that her movement and obstacle avoidance can be adjusted without changing the
+rules that decide whether the traveller is being petrified. This separation
+also made it possible to represent cover in a more realistic way. Rather than
+testing a single line from Medusa to the traveller, several points on the upper
+body are tested against the pillar volumes, which allows a pillar to hide only
+part of the body and makes the accumulated petrification respond gradually to
+how much of the traveller is exposed. In the same way, the large collapse
+pieces and the small falling debris use different systems. The collapse
+sections are predefined so that the chamber breaks apart in a controlled and
+recognisable way, while the debris is spawned dynamically to add unpredictable
+obstacles. Since a falling stone is difficult to judge in three dimensions, a
+red or orange warning marker is drawn at its landing position on the floor,
+which gives the player a clear two-dimensional cue.
+
+The particle renderer and the garden restoration system illustrate the value of
+reusing existing infrastructure. The same instanced billboard renderer with
+additive blending produces the Djinn, fireflies, dust, released souls, the
+reflected sun ray, and the river of souls, while only the motion rules and
+colours change between effects. For the garden, vegetation materials and
+selected scene nodes store both dead and living states, and a distance-based
+life value blends between them. Restoration therefore changes both shading and
+geometry, and it spreads outward from the altar instead of depending on a
+single global timer.
+
+The pool reflection required the largest compromise between realism and
+real-time cost. Testing every triangle of the garden inside a fragment shader
+would be expensive, so the visible objects are converted into axis-aligned
+boxes and ellipsoids that can be intersected analytically, while the water can
+still reflect geometry, shadows, and sky colour. The comparison figures in the
+graphics implementation section provide direct evidence for the contribution of
+the individual techniques. Figure~\ref{fig:model_render_comparison} shows the
+effect of textures, Figure~\ref{fig:normalmap_comparison} the added surface
+relief from normal mapping, Figure~\ref{fig:shadow_comparison} the improved
+depth cues from shadows, Figure~\ref{fig:post_comparison} the full-screen
+influence of the petrification post-process, and
+Figure~\ref{fig:raytracing_comparison} the reflections produced by the ray
+tracing calculation. Each of these results was obtained by switching a single
+feature on or off in the running program.
+
+
+% =========================================================
+% 7. LIMITATIONS AND FUTURE WORK
 % =========================================================
 
 \section{Limitations and Future Work}
@@ -1169,7 +1761,7 @@ gameplay systems, camera control, lighting, particles, and rendering.
 
 
 % =========================================================
-% 7. CONCLUSION
+% 8. CONCLUSION
 % =========================================================
 
 \section{Conclusion}
@@ -1205,7 +1797,7 @@ into a single continuous experience.
 % REFERENCES
 % =========================================================
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{opengl}
 Khronos Group,
@@ -1226,6 +1818,31 @@ G-Truc Creation,
 \bibitem{learnopengl}
 Joey de Vries,
 \textit{LearnOpenGL: Learn Modern OpenGL Graphics Programming}.
+
+\bibitem{hearn}
+D.~Hearn, M.~P.~Baker, and W.~R.~Carithers,
+\textit{Computer Graphics with OpenGL}, 4th ed.,
+Pearson, 2010.
+
+\bibitem{blinn}
+J.~F.~Blinn,
+``Models of Light Reflection for Computer Synthesized Pictures,''
+\textit{SIGGRAPH}, 1977.
+
+\bibitem{phong}
+B.~T.~Phong,
+``Illumination for Computer Generated Pictures,''
+\textit{Communications of the ACM}, 1975.
+
+\bibitem{williams}
+L.~Williams,
+``Casting Curved Shadows on Curved Surfaces,''
+\textit{SIGGRAPH}, 1978.
+
+\bibitem{whitted}
+T.~Whitted,
+``An Improved Illumination Model for Shaded Display,''
+\textit{Communications of the ACM}, 1980.
 
 \end{thebibliography}
 
